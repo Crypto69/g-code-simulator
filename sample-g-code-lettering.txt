@@ -1,7 +1,7 @@
 (G-Code lettering sample - T9 Engrave then Engrave finishing)
 (T9 D=2. CR=0. TAPER=30deg - ZMIN=-1.368 - chamfer mill)
 G90
-(Generated V-carve sample - same tool, feeds, step-down and depth as sample-gcode.txt)
+(Generated V-carve sample)
 (G0 approach to Z+0.6 mm - G1 retract to Z+0.6 mm - links at Z+3 mm)
 (Verify homing, metric units, per-minute feed, G54 and G43 H9)
 (Run Engrave before finishing - do not start at finishing)

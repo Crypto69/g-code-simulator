@@ -104,9 +104,8 @@ anything that was skipped.
 | `src/view.js` | WebGL 2 drawing: stock, toolpath lines, tool |
 | `src/app.js` | Controls, clock, readouts, G-code listing |
 | `sample-g-code-lettering.txt` | Sample loaded at start: the lettering "G-Code", V-carved |
-| `sample-gcode.txt` | Second sample, `pbfinal_rapids_0p6mm.nc`: mirrored lettering, cut with the same tool, feeds and depth |
 | `docs/images/` | Pictures used in this README |
-| `test/smoke.js` | `node test/smoke.js` parses and cuts `sample-gcode.txt`, checks the lettering sample and prints the key figures |
+| `test/smoke.js` | `node test/smoke.js` parses and cuts the sample, checks it and prints the key figures |
 
 ## Limits
 
