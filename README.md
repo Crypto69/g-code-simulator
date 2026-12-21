@@ -3,6 +3,10 @@
 A browser simulator for engraving G-code on flat stock. It reads a program, plays the
 toolpath in a 3D view and carves the material as the tool moves.
 
+![The simulator engraving the word G-Code in brass at 600 times speed](docs/images/replay.gif)
+
+*The included sample, a 90-minute engraving job, played at 600×.*
+
 No build step and no dependencies: plain HTML, CSS and JavaScript with WebGL 2.
 
 ## Run it
@@ -28,7 +32,59 @@ or drop a file on the page.
 - Run, pause, step by move, scrub, jump to an operation or click any line in the listing.
 - Display options: material, toolpath lines, see-through tool, colour by depth.
 
-Keys: Space run/pause · ←/→ step · Home/End · `[` `]` speed · 1 2 3 0 views.
+## Using it
+
+1. **Open a program** with **Open G-code…**, or drop a file on the page. It opens on the finished part.
+2. **Read the Program check** on the right. Line links jump to the move in question.
+3. **Press Replay** to cut it from the start. Set the speed from 1× to 600×, or drag the slider to
+   any point. The listing follows the tool, and clicking a line takes you to that move.
+4. **Look around:** drag to orbit, Shift-drag or right-drag to pan, scroll to zoom.
+
+| Key | Action |
+| --- | --- |
+| Space | Run or pause |
+| ← / → | Step one move |
+| Home / End | Go to the start or end |
+| `[` / `]` | Slower or faster |
+| 1, 2, 3, 0 | Angled, top, front, fit to view |
+
+## Setup
+
+![The Setup panel, with tool shape, tool size, surface height, stock margin, rapid rate and detail](docs/images/setup.png)
+
+| Setting | What it changes |
+| --- | --- |
+| Tool shape | V-bit, flat end mill or ball nose |
+| Diameter, angle, tip width | Size of the cutter. Angle and tip width apply to V-bits only |
+| Surface Z | Height of the top of the stock in the program's coordinates |
+| Stock margin | Extra material around the cut area |
+| Rapids | Rapid rate used for the run time estimate and playback |
+| Stock detail | Draft, Standard or Fine. Finer shows smaller features but needs more memory and time |
+
+The tool is filled in from the file header when it has one. The same program cut with each shape,
+all 2 mm in diameter:
+
+| V-bit, 60° | Flat end mill | Ball nose |
+| --- | --- | --- |
+| ![Crisp V-carved letters](docs/images/material-brass.png) | ![Wide, flat-bottomed letters](docs/images/tool-flat.png) | ![Wide, round-bottomed letters](docs/images/tool-ball.png) |
+
+## Display
+
+![The Display panel, with the stock coloured by depth](docs/images/display.png)
+
+**Colour by depth**, shown above, makes it easy to see where the cut is deepest. **Toolpath lines**
+can show recent moves, everything so far or the whole program, with feed moves in blue and rapids in
+dashed pink:
+
+![The whole toolpath drawn over uncut stock](docs/images/toolpath.png)
+
+There are four materials:
+
+| Brass | Aluminium |
+| --- | --- |
+| ![Engraved brass](docs/images/material-brass.png) | ![Engraved aluminium](docs/images/material-aluminium.png) |
+| **Black anodised aluminium** | **Engraving laminate, black on white** |
+| ![Engraved black anodised aluminium](docs/images/material-anodised.png) | ![Engraved black on white laminate](docs/images/material-laminate.png) |
 
 ## Supported G-code
 
@@ -49,6 +105,7 @@ anything that was skipped.
 | `src/app.js` | Controls, clock, readouts, G-code listing |
 | `sample-g-code-lettering.txt` | Sample loaded at start: the lettering "G-Code", V-carved |
 | `sample-gcode.txt` | Second sample, `pbfinal_rapids_0p6mm.nc`: mirrored lettering, cut with the same tool, feeds and depth |
+| `docs/images/` | Pictures used in this README |
 | `test/smoke.js` | `node test/smoke.js` parses and cuts `sample-gcode.txt`, checks the lettering sample and prints the key figures |
 
 ## Limits
