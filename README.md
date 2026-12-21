@@ -10,7 +10,7 @@ No build step and no dependencies: plain HTML, CSS and JavaScript with WebGL 2.
 The page fetches the sample file, so serve the folder rather than opening `index.html` directly:
 
 ```sh
-cd gcode-simulator
+cd g-code-simulator
 python3 -m http.server 8137
 # then open http://localhost:8137
 ```
