@@ -56,3 +56,7 @@ anything that was skipped.
 - The stock is a height map, so undercuts cannot be shown, and features narrower than one
   cell (about 0.02 mm on the sample at Standard detail) are not resolved.
 - Run time uses programmed feeds and an assumed rapid rate, with no acceleration.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
