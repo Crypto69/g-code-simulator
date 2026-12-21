@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-  const SAMPLE = { url: 'sample-gcode.txt', name: 'pbfinal_rapids_0p6mm.nc' };
+  const SAMPLE = { url: 'sample-g-code-lettering.txt', name: 'g-code-lettering.nc' };
   const ROW = 20;
 
   const MATERIALS = {

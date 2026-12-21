@@ -47,14 +47,15 @@ anything that was skipped.
 | `src/sim.js` | Height-map material removal with checkpoints for scrubbing (also runs in Node) |
 | `src/view.js` | WebGL 2 drawing: stock, toolpath lines, tool |
 | `src/app.js` | Controls, clock, readouts, G-code listing |
-| `sample-gcode.txt` | Sample program, `pbfinal_rapids_0p6mm.nc` |
-| `test/smoke.js` | `node test/smoke.js` parses and cuts the sample and prints the key figures |
+| `sample-g-code-lettering.txt` | Sample loaded at start: the lettering "G-Code", V-carved |
+| `sample-gcode.txt` | Second sample, `pbfinal_rapids_0p6mm.nc`: mirrored lettering, cut with the same tool, feeds and depth |
+| `test/smoke.js` | `node test/smoke.js` parses and cuts `sample-gcode.txt`, checks the lettering sample and prints the key figures |
 
 ## Limits
 
 - One tool shape for the whole program.
 - The stock is a height map, so undercuts cannot be shown, and features narrower than one
-  cell (about 0.02 mm on the sample at Standard detail) are not resolved.
+  cell (about 0.025 mm on the sample at Standard detail) are not resolved.
 - Run time uses programmed feeds and an assumed rapid rate, with no acceleration.
 
 ## License
