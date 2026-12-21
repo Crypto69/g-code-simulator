@@ -238,7 +238,7 @@
       const el = $(k); if (!el) continue;
       el.addEventListener('change', () => {
         if (el.type === 'checkbox') S[k] = el.checked;
-        else if (el.type === 'number' || k === 'speed') { const v = parseFloat(el.value); if (!isFinite(v)) { el.value = S[k]; return; } S[k] = el.min !== '' ? Math.max(+el.min, v) : v; el.value = S[k]; }
+        else if (el.type === 'number' || k === 'speed') { const v = parseFloat(el.value); if (!isFinite(v)) { el.value = S[k]; return; } S[k] = el.min ? Math.max(+el.min, v) : v; el.value = S[k]; }
         else S[k] = el.value;
         syncControls();
         if (!P) return;
